@@ -84,4 +84,4 @@ $ cargo run
 ## Acknowledgments
 
 - **Robert Nystrom** for [Crafting Interpreters](https://craftinginterpreters.com) — the best programming book I've read
-- **Manuel Ceron** for [Loxido](https://github.com/ceronman/loxido/) — his Rust implementation and [blog post](https://ceronman.com/2021/07/22/my-experience-crafting-an-interpreter-with-rust/) were invaluable for understanding how to structure the GC
+- **Manuel Ceron** for [Loxido](https://github.com/ceronman/loxido/) — his Rust implementation and [blog post](https://ceronman.com/2021/07/22/my-experience-crafting-an-interpreter-with-rust/) were invaluable for understanding how to structure the GC, and I incorporated his test harness wholesale.
