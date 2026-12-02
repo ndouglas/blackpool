@@ -2,6 +2,10 @@
 
 Blackpool is a bytecode virtual machine and programming language implementation written in Rust. It started as a Lox implementation from Robert Nystrom's excellent [Crafting Interpreters](https://craftinginterpreters.com), but has diverged to explore my own design preferences and serve as a platform for learning low-level language implementation techniques.
 
+Please note that this was originally created as part of a larger project, in a separate repository, which no longer exists. As a result, the Git history is just a fragment.
+
+And note that the recent versions of the README have been expanded a bit by LLM. See [here](https://github.com/ndouglas/blackpool/commit/26d562da83e232d8c68a3500714334864206c045) for the previous revision. Other than that, I wrote every line.
+
 ## What This Project Is
 
 This is a complete, working implementation of:
@@ -22,7 +26,7 @@ test result: ok. 237 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
 ## The Garbage Collector
 
-The most interesting part of this project (to me) is the garbage collector. Implementing GC in Rust is a delightful puzzle because Rust's ownership model actively fights you — which is exactly the point.
+The most interesting part of this project (to me) is the garbage collector. Implementing GC in Rust is... a delightful puzzle because Rust's ownership model actively fights you 🙂.
 
 The collector uses a **tricolor mark-and-sweep** algorithm:
 
@@ -51,16 +55,6 @@ The solution is **upvalues**. When a closure captures a variable:
 2. When the variable goes out of scope, we "close" the upvalue — moving the value from the stack into the upvalue itself
 
 This lets closures work correctly even when the enclosing function has returned. The VM maintains a list of open upvalues and closes them as stack frames are popped.
-
-## What I Learned
-
-Building this project taught me:
-
-- **How bytecode VMs actually work** — the fetch-decode-execute loop, stack manipulation, call frames
-- **Garbage collection algorithms** — not just the theory, but the practical concerns around roots, weak references, and collection triggers
-- **Rust's ownership model from the other side** — implementing a GC in a language designed to eliminate the need for GC is a great way to understand both
-- **Single-pass compilation** — generating bytecode while parsing, without building an AST first
-- **Closure implementation** — upvalues are a clever solution to a real problem
 
 ## Running It
 
